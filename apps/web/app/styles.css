@@ -584,8 +584,8 @@ p {
 }
 
 .actions a:hover {
-  background: var(--paper);
-  border-color: var(--accent-line);
+  background: var(--surface-2);
+  border-color: var(--ink);
 }
 
 /* === Forms === */
@@ -635,10 +635,8 @@ button {
 }
 
 button:not(:disabled):hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  background: var(--ink-800);
+  border-color: var(--ink-800);
 }
 
 button:disabled {
@@ -2328,7 +2326,7 @@ button:focus-visible {
 /* --- Buttons --- */
 .btn {
   align-items: center;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   display: inline-flex;
   font-family: inherit;
   font-size: 0.95rem;
@@ -2355,7 +2353,6 @@ button:focus-visible {
 .btn-primary:not(:disabled):hover {
   background: var(--ink-800);
   border-color: var(--ink-800);
-  transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -2365,8 +2362,9 @@ button:focus-visible {
 }
 
 .btn-ghost:not(:disabled):hover {
-  border-color: var(--accent-strong);
-  color: var(--accent-strong);
+  background: var(--surface-2);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .btn-sm {
