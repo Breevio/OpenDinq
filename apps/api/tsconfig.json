@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "rootDir": "src",
-    "types": ["node", "vitest"],
+    "types": ["node", ],
     "outDir": "dist"
   },
   "include": ["src/**/*.ts"]

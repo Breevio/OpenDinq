@@ -15,7 +15,8 @@ const demoProfiles: DemoProfileInput[] = [
       displayName: "Demo Agent Builder",
       headline: "AI agent engineer building MCP tools",
       bio: "Builds TypeScript automation, model tooling, and evidence-backed developer workflows.",
-      location: "Remote"
+      location: "Remote",
+      avatarUrl: "https://i.pravatar.cc/200?u=demo-agent-builder"
     },
     artifacts: [
       repo("demo-agent-builder/agent-tools", "TypeScript tools for AI agents and MCP workflows", "TypeScript", [
@@ -40,7 +41,8 @@ const demoProfiles: DemoProfileInput[] = [
       displayName: "Demo Product Designer",
       headline: "Product designer focused on startup onboarding",
       bio: "Designs activation flows, evidence-backed profile cards, and low-friction workspace experiences.",
-      location: "New York"
+      location: "New York",
+      avatarUrl: "https://i.pravatar.cc/200?u=demo-product-designer"
     },
     artifacts: [
       project("startup-onboarding-system", "Onboarding design system for startup activation and profile setup", ["product-design", "onboarding", "startup"], 0.9, "2026-04-12T12:00:00Z"),
@@ -57,7 +59,8 @@ const demoProfiles: DemoProfileInput[] = [
       displayName: "Demo Systems Maintainer",
       headline: "Rust systems engineer maintaining open-source runtimes",
       bio: "Works on low-level tooling, async runtimes, and performance-sensitive infrastructure.",
-      location: "Berlin"
+      location: "Berlin",
+      avatarUrl: "https://i.pravatar.cc/200?u=demo-systems-maintainer"
     },
     artifacts: [
       repo("demo-systems-maintainer/runtime-kit", "Rust async runtime utilities for systems programming", "Rust", [
@@ -82,7 +85,8 @@ const demoProfiles: DemoProfileInput[] = [
       displayName: "Demo ML Researcher",
       headline: "Machine learning researcher shipping Python projects",
       bio: "Publishes practical ML experiments around retrieval, evaluation, and applied model systems.",
-      location: "San Francisco"
+      location: "San Francisco",
+      avatarUrl: "https://i.pravatar.cc/200?u=demo-ml-researcher"
     },
     artifacts: [
       repo("demo-ml-researcher/retrieval-eval", "Python evaluation toolkit for retrieval and ranking models", "Python", [

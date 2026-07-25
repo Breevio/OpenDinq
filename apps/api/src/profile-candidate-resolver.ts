@@ -439,9 +439,15 @@ async function publicWebCandidates(query: string, options: { fetchImpl?: typeof 
   }
   const title = summary.title?.trim();
   const url = summary.content_urls?.desktop?.page;
-  if (!title || !url || !isHttpUrl(url) || !wikipediaTitleMatchesName(title, name)) {
+  if (!title || !url || !isHttpUrl(url)) {
     return [];
   }
+  // Accept the candidate even if the title doesn't exactly match the query name.
+  // Wikipedia's redirect from a descriptive query (e.g. "linux founder") to a
+  // person page (e.g. "Linus Torvalds") is meaningful signal. Lower confidence
+  // when the title doesn't match the query to reflect the indirect match.
+  const titleMatches = wikipediaTitleMatchesName(title, name);
+  const confidence = titleMatches ? 0.88 : 0.72;
   return [candidate({
     displayName: title,
     headline: summary.description,
@@ -449,11 +455,12 @@ async function publicWebCandidates(query: string, options: { fetchImpl?: typeof 
     kind: "biography",
     sourceId: url,
     sourceUrl: url,
-    confidence: 0.88,
+    confidence,
     evidencePreview: [evidencePreview(url, "external", title, url, "Wikipedia returned this public biography page.")],
     reasons: ["Public web biography page found.", "Use this public source as a starting point for review."],
-    warnings: ["Public web biographies can still describe the wrong person; review before generation."],
-    raw: summary
+    warnings: titleMatches
+      ? ["Public web biographies can still describe the wrong person; review before generation."]
+      : ["Wikipedia redirected this query to a biography page; confirm this is the intended person before generation."]
   })];
 }
 
@@ -1088,6 +1095,12 @@ function filterLowRelevanceCandidates(
   const compactQuery = terms.join("");
   return candidates.filter((candidate) => {
     if (candidate.sourceType === "existing_profile" || candidate.confidence >= 0.93) {
+      return true;
+    }
+    // Keep biography candidates from public web sources — Wikipedia redirects
+    // from descriptive queries (e.g. "linux founder" → "Linus Torvalds") are
+    // meaningful signal even when the query terms don't appear in the result.
+    if (candidate.kind === "biography" && candidate.sourceType === "website") {
       return true;
     }
     if (queryType === "person_name" && isStrongGithubPersonNameCandidate(candidate, terms)) {

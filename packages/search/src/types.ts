@@ -4,6 +4,7 @@ export type SearchPerson = {
   headline?: string;
   bio?: string;
   location?: string;
+  avatarUrl?: string;
   publicStatus?: "draft" | "published";
   publishedAt?: string;
 };

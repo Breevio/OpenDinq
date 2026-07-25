@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Loader2, Link2, Inbox } from "lucide-react";
 import { apiRequest, type PersonProfile } from "../lib/api";
-import { EvidenceDrawer } from "./EvidenceList";
 
 export function ProfileView({ handle }: { handle: string }) {
   const [profile, setProfile] = useState<PersonProfile | null>(null);
@@ -33,47 +33,74 @@ export function ProfileView({ handle }: { handle: string }) {
   }
 
   if (!profile) {
-    return <p className="status">Loading profile...</p>;
+    return (
+      <div className="loading-state">
+        <div className="loading-spinner">
+          <Loader2 className="ui-icon" />
+          Loading profile...
+        </div>
+        <div className="loading-skeleton">
+          <div className="skeleton-block skeleton-avatar" />
+          <div className="skeleton-block skeleton-lg" />
+          <div className="skeleton-block skeleton-md" />
+          <div className="skeleton-block skeleton-full" />
+        </div>
+      </div>
+    );
   }
 
+  const cards = publicProfileCards(profile);
+  const skills = topSkills(profile);
   const claims = visibleClaims(profile);
 
   return (
     <div className="profile-grid">
-      <section className="profile-header">
-        {profile.person.avatarUrl ? <img src={profile.person.avatarUrl} alt="" /> : null}
-        <div>
-          <p className="eyebrow">{profile.person.handle}</p>
+      <section className="profile-hero">
+        <div className="profile-hero-avatar">
+          {profile.person.avatarUrl ? (
+            <img src={profile.person.avatarUrl} alt="" />
+          ) : (
+            <div className="avatar-placeholder">
+              {(profile.person.displayName ?? profile.person.handle ?? "?").slice(0, 1).toUpperCase()}
+            </div>
+          )}
+        </div>
+        <div className="profile-hero-info">
+          <div className="profile-hero-badges">
+            <span className={`badge badge-${profile.person.publicStatus === "published" ? "published" : "draft"}`}>
+              {profile.person.publicStatus === "published" ? "Published profile" : "Draft profile"}
+            </span>
+          </div>
           <h1>{profile.person.displayName}</h1>
-          {profile.person.headline ? <p>{profile.person.headline}</p> : null}
-          {topSkills(profile).length > 0 ? (
-            <div className="skill-strip">
-              {topSkills(profile).map((skill) => (
-                <span key={skill}>{skill}</span>
+          {profile.person.headline ? <p className="profile-hero-headline">{profile.person.headline}</p> : null}
+          {skills.length > 0 ? (
+            <div className="skill-chips">
+              {skills.map((skill) => (
+                <span key={skill} className="skill-chip">{skill}</span>
               ))}
             </div>
           ) : null}
-          <div className="result-strip profile-meta">
-            <span>{profile.person.publicStatus === "published" ? "Published profile" : "Draft profile"}</span>
-            <span>{profile.artifacts.length} source artifact{profile.artifacts.length === 1 ? "" : "s"}</span>
-            <button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)}>Copy profile link</button>
-            {visibleSourceTypes(profile.sources).map((sourceType) => (
-              <span key={sourceType}>{readableSourceType(sourceType)}</span>
-            ))}
+          <div className="profile-hero-actions">
+            <button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)}>
+              <Link2 className="ui-icon" /> Copy profile link
+            </button>
           </div>
         </div>
       </section>
 
       <section className="cards-grid">
         {publicProfileCards(profile).map((card) => (
-          <article className="profile-card" key={card.id ?? `${card.type}-${card.title}`}>
+          <article className={`profile-card ${cardTypeClass(card.type)}`} key={card.id ?? `${card.type}-${card.title}`}>
             <p className="eyebrow">{readableCardType(card.type)}</p>
-            <h2>{card.title}</h2>
             <CardContent card={card} />
-            <EvidenceDrawer evidence={card.evidence} />
           </article>
         ))}
-        {publicProfileCards(profile).length === 0 ? <p className="status">No public cards yet.</p> : null}
+        {cards.length === 0 ? (
+          <div className="empty-state" style={{ gridColumn: "1 / -1" }}>
+            <Inbox className="ui-icon" />
+            <p>No public cards yet. Cards will appear here once the profile is reviewed and published.</p>
+          </div>
+        ) : null}
       </section>
 
       {claims.length ? (
@@ -90,7 +117,12 @@ export function ProfileView({ handle }: { handle: string }) {
             </div>
           ))}
         </section>
-      ) : <p className="status">No approved claims yet.</p>}
+      ) : (
+        <div className="empty-state">
+          <Inbox className="ui-icon" />
+          <p>No approved claims yet. Claims are verified facts backed by public evidence.</p>
+        </div>
+      )}
 
       <section className="source-panel">
         <div className="section-title">
@@ -118,7 +150,12 @@ export function ProfileView({ handle }: { handle: string }) {
             <small>{formatArtifactMeta(artifact.metadata)}</small>
           </a>
         ))}
-        {profile.artifacts.length === 0 ? <p className="status">No artifacts yet.</p> : null}
+        {profile.artifacts.length === 0 ? (
+          <div className="empty-state">
+            <Inbox className="ui-icon" />
+            <p>No artifacts yet. Artifacts are public sources like repos, papers, and websites that back up the profile.</p>
+          </div>
+        ) : null}
       </section>
     </div>
   );
@@ -159,12 +196,13 @@ function claimKey(claim: NonNullable<PersonProfile["claims"]>[number], index: nu
 function CardContent({ card }: { card: PersonProfile["cards"][number] }) {
   const blocks = cardBlocks(card);
 
+  if (blocks.length === 0) {
+    return null;
+  }
+
   return (
     <div className="card-content">
       {blocks.map((block, index) => {
-        if (typeof block === "string" && block.startsWith("heading:")) {
-          return <h3 key={index}>{block.slice("heading:".length)}</h3>;
-        }
         if (Array.isArray(block)) {
           return (
             <ul key={index}>
@@ -181,12 +219,14 @@ function CardContent({ card }: { card: PersonProfile["cards"][number] }) {
 }
 
 function cardBlocks(card: PersonProfile["cards"][number]): Array<string | string[]> {
-  const cleaned = stripInlineMarkdown(card.contentMd)
+  const withoutHeadings = card.contentMd.replace(/^#{1,6}\s+.*$/gm, "").trim();
+  const cleaned = stripInlineMarkdown(withoutHeadings)
     .split(/\n{2,}/)
     .map((block) => block.trim())
     .filter(Boolean)
     .flatMap((block) => expandInlineSeries(block, card.title));
 
+  const typeLabel = normalizeBlockLabel(readableCardType(card.type));
   const filtered = cleaned
     .map((block) => Array.isArray(block) ? block.map(cleanCardLine).filter(Boolean) : cleanCardLine(block))
     .filter((block): block is string | string[] => Array.isArray(block) ? block.length > 0 : Boolean(block))
@@ -199,6 +239,7 @@ function cardBlocks(card: PersonProfile["cards"][number]): Array<string | string
         return false;
       }
       return normalized !== normalizeBlockLabel(card.title)
+        && normalized !== typeLabel
         && normalized !== normalizeBlockLabel(`${card.title} ${readableCardType(card.type)}`)
         && normalized !== normalizeBlockLabel(`${card.title} ${card.type}`);
     });
@@ -274,8 +315,29 @@ function formatArtifactMeta(metadata: Record<string, unknown> | undefined) {
   return [language, stars].filter(Boolean).join(" / ");
 }
 
-function visibleSourceTypes(sources: PersonProfile["sources"]): string[] {
-  return [...new Set(sources.map((source) => source.type))].slice(0, 4);
+export function publicProfileCards(profile: Pick<PersonProfile, "cards">) {
+  return profile.cards.filter((card) => card.visibility === undefined || card.visibility === "public");
+}
+
+function readableCardType(value: string) {
+  switch (value) {
+    case "summary":
+      return "Summary";
+    case "skills":
+      return "Skills";
+    case "works":
+      return "Selected works";
+    case "timeline":
+      return "Timeline";
+    case "github":
+      return "GitHub";
+    case "research":
+      return "Research";
+    case "note":
+      return "Notes";
+    default:
+      return value.replace(/_/g, " ");
+  }
 }
 
 function readableSourceType(value: string) {
@@ -292,21 +354,6 @@ function readableSourceType(value: string) {
       return "arXiv";
     case "manual":
       return "Manual source";
-    default:
-      return value.replace(/_/g, " ");
-  }
-}
-
-function readableCardType(value: string) {
-  switch (value) {
-    case "summary":
-      return "Profile";
-    case "skills":
-      return "Skills";
-    case "works":
-      return "Selected works";
-    case "timeline":
-      return "Timeline";
     default:
       return value.replace(/_/g, " ");
   }
@@ -340,6 +387,7 @@ function readableClaimType(value: string) {
   }
 }
 
-export function publicProfileCards(profile: Pick<PersonProfile, "cards">) {
-  return profile.cards.filter((card) => card.visibility === undefined || card.visibility === "public");
+function cardTypeClass(type: string): string {
+  const valid = ["summary", "skills", "works", "timeline", "github", "research", "note", "search_match"];
+  return valid.includes(type) ? `card-${type}` : "card-default";
 }

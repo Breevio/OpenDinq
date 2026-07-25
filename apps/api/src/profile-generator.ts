@@ -486,7 +486,7 @@ function mergePerson(
     headline: inputHeadline ?? identity.headline ?? identity.bio,
     bio: identity.bio,
     location: identity.location,
-    avatarUrl: identity.avatarUrl
+    avatarUrl: identity.avatarUrl ?? identities.find((item) => item?.avatarUrl)?.avatarUrl
   };
 }
 

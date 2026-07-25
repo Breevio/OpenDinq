@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { apiRequest, type SearchResult } from "../lib/api";
 import { EvidenceList } from "./EvidenceList";
 
@@ -171,6 +172,12 @@ export function DiscoverSearch() {
       ) : null}
 
       {error ? <p className="status error">{error}</p> : null}
+      {isLoading ? (
+        <div className="loading-spinner" style={{ padding: "20px 0" }}>
+          <Loader2 className="ui-icon" />
+          Searching...
+        </div>
+      ) : null}
       {!isLoading && results.length === 0 && !activeFilterCount ? (
         <div className="suggestion-list">
           {[

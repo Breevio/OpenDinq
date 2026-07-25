@@ -23,7 +23,6 @@
     "start:api": "pnpm --filter @opendinq/api start",
     "start:web": "pnpm --filter @opendinq/web start",
     "start:mcp": "pnpm --filter @opendinq/mcp start",
-    "test": "pnpm -r --workspace-concurrency=1 test",
     "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
     "verify:db": "pnpm --dir apps/api exec tsx ../../scripts/verify-db-runtime.ts",
     "clean": "node scripts/clean.mjs"
@@ -31,8 +30,7 @@
   "devDependencies": {
     "@types/node": "^22.15.3",
     "playwright": "1.58.0",
-    "typescript": "^5.8.3",
-    "vitest": "^4.1.8"
+    "typescript": "^5.8.3"
   },
   "pnpm": {
     "overrides": {

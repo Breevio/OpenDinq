@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Loader2, Inbox } from "lucide-react";
 import { apiRequest, type PersonProfile, type ProfileCard, type ProfileWorkspace as WorkspaceData } from "../lib/api";
 import { EvidenceDrawer } from "./EvidenceList";
 
@@ -63,7 +64,20 @@ export function ProfileWorkspace({ handle }: { handle: string }) {
   }
 
   if (!workspace) {
-    return <p className="status">Loading workspace...</p>;
+    return (
+      <div className="loading-state">
+        <div className="loading-spinner">
+          <Loader2 className="ui-icon" />
+          Loading workspace...
+        </div>
+        <div className="loading-skeleton">
+          <div className="skeleton-block skeleton-lg" />
+          <div className="skeleton-block skeleton-md" />
+          <div className="skeleton-block skeleton-full" />
+          <div className="skeleton-block skeleton-full" />
+        </div>
+      </div>
+    );
   }
 
   const { profile, readiness } = workspace;

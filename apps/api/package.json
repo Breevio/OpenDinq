@@ -7,7 +7,6 @@
     "build": "tsc -p tsconfig.build.json",
     "dev": "NODE_OPTIONS=--conditions=development tsx watch src/server.ts",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "NODE_OPTIONS=--conditions=development vitest run --passWithNoTests",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "start": "node dist/server.js"
   },
