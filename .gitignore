@@ -9,3 +9,4 @@ AGENTS.md
 .tmp
 *.tsbuildinfo
 .DS_Store
+.workbuddy/
