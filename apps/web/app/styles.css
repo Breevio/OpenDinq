@@ -2441,6 +2441,39 @@ button:focus-visible {
   overflow: hidden;
 }
 
+.landing-window-tag {
+  align-items: center;
+  color: var(--accent-strong);
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 700;
+  gap: 7px;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.landing-window-tag-dot {
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+}
+
+.landing-window-caption {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 12px 0 0;
+  max-width: 420px;
+}
+
+.landing-window-caption strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
 .landing-window-bar {
   align-items: center;
   background: var(--surface-2);

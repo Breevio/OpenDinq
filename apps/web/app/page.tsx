@@ -58,10 +58,13 @@ export default function HomePage() {
           </div>
 
           <div className="reveal" style={{ "--i": 1 } as CSSProperties}>
+            <p className="landing-window-tag">
+              <span className="landing-window-tag-dot" aria-hidden="true" /> Example profile
+            </p>
             <div
               className="landing-window"
               role="img"
-              aria-label="Preview of an OpenDinq profile card with linked evidence"
+              aria-label="Example of an OpenDinq profile card with linked evidence"
             >
               <div className="landing-window-bar">
                 <span className="landing-dots" aria-hidden="true">
@@ -110,6 +113,10 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+            <p className="landing-window-caption">
+              This is what a finished profile looks like &mdash; every claim links back to its
+              source, so you can check it yourself.
+            </p>
           </div>
         </section>
 
@@ -248,10 +255,13 @@ export default function HomePage() {
             </div>
 
             <div className="reveal" style={{ "--i": 1 } as CSSProperties}>
+              <p className="landing-window-tag">
+                <span className="landing-window-tag-dot" aria-hidden="true" /> Example search results
+              </p>
               <div
                 className="landing-window"
                 role="img"
-                aria-label="Preview of OpenDinq search results with ranked people and evidence"
+                aria-label="Example of OpenDinq search results with ranked people and evidence"
               >
                 <div className="landing-window-bar">
                   <span className="landing-dots" aria-hidden="true">
@@ -276,7 +286,7 @@ export default function HomePage() {
                       <h3>Grace Hopper</h3>
                       <span className="mock-evidence">
                         <span>
-                          <Link2 className="ui-icon" /> 94% match
+                          <Link2 className="ui-icon" /> 94% match to your query
                         </span>
                       </span>
                     </div>
@@ -299,7 +309,7 @@ export default function HomePage() {
                       <h3>Margaret Hamilton</h3>
                       <span className="mock-evidence">
                         <span>
-                          <Link2 className="ui-icon" /> 89% match
+                          <Link2 className="ui-icon" /> 89% match to your query
                         </span>
                       </span>
                     </div>
@@ -312,6 +322,10 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+            <p className="landing-window-caption">
+              Ranked people for your query. <strong>Match</strong> shows how relevant each person is
+              to what you searched &mdash; and every result links back to its source.
+            </p>
           </div>
         </section>
 
