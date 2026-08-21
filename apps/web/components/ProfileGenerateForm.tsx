@@ -24,6 +24,12 @@ type RetryAction =
   | { kind: "candidate"; candidate: ProfileCandidate }
   | { kind: "advanced" };
 
+const examplePrompts = [
+  { label: "GitHub handle", prompt: "Profile gaearon from GitHub" },
+  { label: "ORCID", prompt: "Build a profile from orcid.org/0000-0002-1825-0097" },
+  { label: "Role search", prompt: "Profile an agent builder with GitHub evidence" }
+];
+
 export function ProfileGenerateForm({ initialQuery = "" }: { initialQuery?: string }) {
   const [input, setInput] = useState(() => initialQuery);
   const [displayName, setDisplayName] = useState("");
@@ -255,6 +261,23 @@ export function ProfileGenerateForm({ initialQuery = "" }: { initialQuery?: stri
               {isLoading && mode === "resolve" ? "Reviewing" : "Review matches"}
             </button>
           </div>
+          <div className="prompt-examples" aria-label="Example prompts">
+            <span className="prompt-examples-label">Try</span>
+            {examplePrompts.map((example) => (
+              <button
+                className="prompt-example-chip"
+                key={example.prompt}
+                type="button"
+                disabled={isLoading}
+                onClick={() => {
+                  setInput(example.prompt);
+                  void runSearchAndGenerate(example.prompt);
+                }}
+              >
+                {example.label}
+              </button>
+            ))}
+          </div>
         </form>
       </div>
 
@@ -370,6 +393,8 @@ export function ProfileGenerateForm({ initialQuery = "" }: { initialQuery?: stri
           </button>
         </form>
       </details>
+
+      <p className="source-hint">Public sources only · GitHub · OpenAlex · arXiv · ORCID — every claim keeps its evidence.</p>
     </section>
   );
 }

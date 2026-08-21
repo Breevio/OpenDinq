@@ -691,14 +691,14 @@ button:disabled {
 
 .generate-shell .page-heading {
   justify-items: center;
-  margin: clamp(36px, 7vw, 96px) auto clamp(24px, 4vw, 40px);
+  margin: clamp(20px, 4vw, 56px) auto clamp(18px, 3vw, 32px);
   max-width: 900px;
   text-align: center;
 }
 
 .generate-shell .page-heading h1 {
   color: var(--ink);
-  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
   letter-spacing: -0.03em;
   line-height: 1.02;
   max-width: 900px;
@@ -802,6 +802,15 @@ button:disabled {
 .ai-prompt-shell .primary-action:not(:disabled):hover {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
+}
+
+/* Inactive state reads as "waiting for input", not broken. */
+.ai-prompt-shell .primary-action:disabled {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 1;
 }
 
 .ai-prompt-shell .primary-action .ui-icon {
@@ -1128,7 +1137,51 @@ button:disabled {
 
 .generate-form-footer .secondary-action:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  color: var(--muted-light);
+  opacity: 1;
+}
+
+.prompt-examples {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.prompt-examples-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.prompt-example-chip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-height: 34px;
+  padding: 6px 14px;
+}
+
+.prompt-example-chip:not(:disabled):hover {
+  background: var(--paper);
+  border-color: var(--accent-line);
+  color: var(--ink);
+}
+
+.prompt-example-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.source-hint {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
 }
 
 .generate-shell .status.warning {
