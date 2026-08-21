@@ -2475,19 +2475,125 @@ button:focus-visible {
   gap: 12px;
 }
 
-/* --- Demo image --- */
+/* --- Demo card (built in, no app chrome) --- */
 .landing-demo {
   margin: 0;
 }
 
-.landing-demo img {
+.landing-demo-card {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  display: block;
-  height: auto;
-  max-width: 100%;
-  width: 100%;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 18px;
+  max-width: 520px;
+  padding: clamp(20px, 2.5vw, 28px);
+}
+
+.landing-demo-profile {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+}
+
+.landing-demo-avatar {
+  align-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-pill);
+  color: var(--accent-strong);
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 700;
+  height: 52px;
+  justify-content: center;
+  width: 52px;
+}
+
+.landing-demo-id {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.landing-demo-id strong {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.landing-demo-id span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.landing-demo-handle {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+.landing-demo-claims {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.landing-demo-claims li {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.landing-demo-claims li:last-child {
+  border-bottom: 0;
+}
+
+.landing-demo-claim {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  font-size: 0.92rem;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.landing-demo-claim .ui-icon {
+  color: var(--accent-strong);
+  height: 16px;
+  width: 16px;
+}
+
+.landing-demo-source {
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  gap: 6px;
+  padding: 4px 10px;
+}
+
+.landing-demo-source .ui-icon {
+  height: 12px;
+  width: 12px;
+}
+
+.landing-demo-foot {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 0;
 }
 
 .landing-demo figcaption {

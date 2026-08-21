@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { UserPlus, ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, GitBranch, Link2, UserPlus } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -46,16 +46,35 @@ export default function HomePage() {
           </div>
 
           <figure className="landing-demo reveal" style={{ "--i": 1 } as CSSProperties}>
-            <img
-              src="/opendinq-demo.png"
-              alt="The real OpenDinq Generate page, where you enter a person, username, or public link to produce an evidence-backed profile."
-              width={1440}
-              height={900}
-              loading="eager"
-            />
+            <div className="landing-demo-card" aria-label="Illustration of an OpenDinq profile with evidence-linked claims">
+              <div className="landing-demo-profile">
+                <span className="landing-demo-avatar" aria-hidden="true">AC</span>
+                <div className="landing-demo-id">
+                  <strong>Ada Chen</strong>
+                  <span>AI agent engineer · TypeScript</span>
+                </div>
+                <span className="landing-demo-handle">@ada-chen</span>
+              </div>
+              <ul className="landing-demo-claims">
+                <li>
+                  <span className="landing-demo-claim">
+                    <GitBranch className="ui-icon" />
+                    Builds open-source agent tooling
+                  </span>
+                  <span className="landing-demo-source"><Link2 className="ui-icon" /> github.com/ada-chen</span>
+                </li>
+                <li>
+                  <span className="landing-demo-claim">
+                    <BookOpen className="ui-icon" />
+                    Publishes on retrieval-augmented search
+                  </span>
+                  <span className="landing-demo-source"><Link2 className="ui-icon" /> OpenAlex · 3 papers</span>
+                </li>
+              </ul>
+              <p className="landing-demo-foot">4 sources reviewed · every claim links to its source</p>
+            </div>
             <figcaption>
-              This is the real OpenDinq — describe a person and get an
-              evidence-backed profile you can verify.
+              An OpenDinq profile — public sources in, reviewable claims out.
             </figcaption>
           </figure>
         </section>
