@@ -1,11 +1,12 @@
 import { rm } from "node:fs/promises";
 
+// Never list apps/web/.next-dev here: pnpm build runs this first and must be
+// safe to run while `pnpm dev` holds that directory open.
 const generatedPaths = [
   "dist",
   "apps/api/dist",
   "apps/mcp/dist",
   "apps/web/.next",
-  "apps/web/.next-dev",
   "packages/cards/dist",
   "packages/connectors/dist",
   "packages/core/dist",
