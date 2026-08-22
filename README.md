@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Evidence-backed AI profiles for explainable people discovery.</strong>
+  <strong>Evidence-backed AI profiles for explainable people discovery.</strong><br />
+  <a href="https://breevio.github.io/OpenDinq/">Project homepage</a>
 </p>
 
 <p align="center">
