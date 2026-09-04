@@ -166,7 +166,7 @@
   }
   .terminal .t-comment { color: #7d8ca3; }
   .terminal .t-prompt { color: #5eead4; user-select: none; }
-  .terminal pre { margin: 0; white-space: pre; }
+  .terminal pre { margin: 0; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
 
   /* Footer */
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
@@ -181,7 +181,21 @@
   @media (max-width: 860px) {
     .hero, .quickstart-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
+    .nav { flex-wrap: wrap; row-gap: 12px; }
+    .nav-links { display: flex; order: 3; flex-basis: 100%; gap: 20px; padding-top: 6px; }
+    .hero { gap: 36px; padding-block: 44px; }
+    .hero-figure img { box-shadow: 0 10px 24px rgba(11, 18, 32, 0.08); }
+    .actions { gap: 10px; }
+    .btn { width: auto; }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 2.1rem; }
+    .actions .btn { width: 100%; }
+    .actions { flex-direction: column; }
+    .terminal { padding: 18px 16px; font-size: 0.75rem; }
+    .step { padding: 20px; }
+    .footer-inner { justify-content: center; text-align: center; }
   }
 </style>
 </head>
@@ -262,7 +276,8 @@
           </div>
           <div class="terminal" role="img" aria-label="Terminal commands to clone and run OpenDinq locally">
 <pre><span class="t-comment"># clone and install</span>
-<span class="t-prompt">$</span> git clone https://github.com/Breevio/OpenDinq.git
+<span class="t-prompt">$</span> git clone \
+    https://github.com/Breevio/OpenDinq.git
 <span class="t-prompt">$</span> cd OpenDinq && pnpm install
 
 <span class="t-comment"># run api + web locally</span>
