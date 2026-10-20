@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js");</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OpenDinq — Evidence-backed people discovery</title>
 <meta name="description" content="OpenDinq turns public profile data into reviewable, evidence-backed profiles — every claim links back to its source. Local-first, unauthenticated, open source." />
+<meta property="og:title" content="OpenDinq — Evidence-backed people discovery" />
+<meta property="og:description" content="Public profile data in, reviewable evidence-backed profiles out. Every claim links back to its source." />
+<meta property="og:image" content="https://breevio.github.io/OpenDinq/preview.jpg" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#f8fafc" />
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <style>
   :root {
     --ink: #0b1220;
+    --ink-800: #16202e;
     --ink-soft: #334155;
     --muted: #64748b;
     --paper: #f8fafc;
@@ -19,9 +26,14 @@
     --line-strong: #d4d9e1;
     --accent: #0d9488;
     --accent-strong: #0f766e;
+    --accent-bright: #5eead4;
     --accent-soft: #f0fdfa;
     --accent-line: #ccfbf1;
     --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.05);
+    --shadow-md: 0 6px 20px rgba(11, 18, 32, 0.07);
+    --shadow-lg: 0 30px 60px -20px rgba(11, 18, 32, 0.25);
     --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   }
   * { box-sizing: border-box; }
@@ -37,6 +49,7 @@
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; height: auto; }
   code { font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace; }
+  section[id] { scroll-margin-top: 84px; }
 
   .container {
     margin: 0 auto;
@@ -44,26 +57,34 @@
     padding: 0 clamp(20px, 4vw, 48px);
   }
 
-  /* Nav */
+  /* ---------- Nav ---------- */
+  .site-nav {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(248, 250, 252, 0.82);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
   .nav {
     align-items: center;
-    border-bottom: 1px solid var(--line);
     display: flex;
     gap: 24px;
     justify-content: space-between;
-    padding: 16px 0;
+    padding: 14px 0;
   }
-  .nav-brand img { height: 30px; width: auto; }
-  .nav-links { display: flex; gap: 28px; }
+  .nav-brand img { height: 29px; width: auto; }
+  .nav-links { display: flex; gap: 26px; }
   .nav-links a {
     color: var(--ink-soft);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 600;
     transition: color 150ms var(--ease-out);
   }
   .nav-links a:hover { color: var(--ink); }
 
-  /* Buttons */
+  /* ---------- Buttons ---------- */
   .btn {
     align-items: center;
     border-radius: var(--radius);
@@ -74,67 +95,163 @@
     justify-content: center;
     min-height: 48px;
     padding: 0 22px;
-    transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out),
+      color 150ms var(--ease-out), transform 150ms var(--ease-out);
   }
+  .btn svg { flex: none; }
   .btn-primary { background: var(--ink); border: 1px solid var(--ink); color: var(--panel); }
-  .btn-primary:hover { background: #16202e; border-color: #16202e; }
+  .btn-primary:hover { background: var(--ink-800); border-color: var(--ink-800); transform: translateY(-1px); }
   .btn-ghost { background: var(--panel); border: 1px solid var(--line-strong); color: var(--ink); }
-  .btn-ghost:hover { background: var(--surface-2); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--surface-2); border-color: var(--ink); transform: translateY(-1px); }
   .btn-sm { font-size: 0.88rem; min-height: 40px; padding: 0 16px; }
 
-  /* Hero */
+  /* ---------- Hero ---------- */
+  .hero-wrap { position: relative; overflow: hidden; }
+  .hero-wrap::before {
+    background-image:
+      linear-gradient(rgba(11, 18, 32, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 18, 32, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    content: "";
+    inset: 0;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 75%);
+    pointer-events: none;
+    position: absolute;
+  }
+  .hero-wrap::after {
+    background:
+      radial-gradient(circle at 12% 22%, rgba(13, 148, 136, 0.07), transparent 34%),
+      radial-gradient(circle at 88% 30%, rgba(13, 148, 136, 0.05), transparent 36%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
   .hero {
+    align-items: center;
     display: grid;
     gap: clamp(40px, 6vw, 72px);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
     padding-block: clamp(56px, 8vw, 104px);
+    position: relative;
+    z-index: 1;
   }
-  .kicker {
+  .kicker-pill {
+    align-items: center;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
     color: var(--accent-strong);
-    font-size: 0.75rem;
+    display: inline-flex;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    margin: 0 0 16px;
+    gap: 8px;
+    letter-spacing: 0.12em;
+    margin: 0 0 20px;
+    padding: 6px 13px;
     text-transform: uppercase;
   }
+  .kicker-pill::before {
+    background: var(--accent);
+    border-radius: 50%;
+    content: "";
+    height: 6px;
+    width: 6px;
+  }
   h1 {
-    font-size: clamp(2.4rem, 5.5vw, 4rem);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    font-size: clamp(2.5rem, 5.6vw, 4.1rem);
+    letter-spacing: -0.03em;
+    line-height: 1.03;
     margin: 0 0 20px;
-    max-width: 16ch;
+    max-width: 15ch;
   }
   .lead {
     color: var(--ink-soft);
-    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-    margin: 0 0 32px;
-    max-width: 48ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+    margin: 0 0 30px;
+    max-width: 46ch;
   }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  .hero-figure { margin: 0; }
+  .trust-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+  }
+  .trust-label {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+    text-transform: uppercase;
+  }
+  .trust-pill {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 11px;
+  }
+
+  .hero-figure { margin: 0; position: relative; }
   .hero-figure img {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: 0 18px 48px rgba(11, 18, 32, 0.10);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
   }
+  .hero-chip {
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    bottom: 42px;
+    box-shadow: var(--shadow-md);
+    display: inline-flex;
+    font-size: 0.8rem;
+    font-weight: 600;
+    gap: 8px;
+    left: -16px;
+    padding: 10px 14px;
+    position: absolute;
+  }
+  .hero-chip svg { color: var(--accent-strong); }
   .hero-figure figcaption {
     color: var(--muted);
     font-size: 0.85rem;
-    margin-top: 12px;
+    margin-top: 14px;
     max-width: 420px;
   }
 
-  /* Sections */
-  section { border-top: 1px solid var(--line); padding-block: clamp(48px, 8vw, 96px); }
-  .section-head { margin-bottom: clamp(28px, 4vw, 40px); }
-  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.01em; margin: 0; }
+  /* ---------- Sections ---------- */
+  section { border-top: 1px solid var(--line); padding-block: clamp(52px, 8vw, 96px); }
+  .section-head { margin-bottom: clamp(28px, 4vw, 40px); max-width: 60ch; }
+  .kicker {
+    color: var(--accent-strong);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .section-sub { color: var(--ink-soft); margin: 14px 0 0; max-width: 52ch; }
 
+  /* ---------- Steps ---------- */
   .steps {
     display: grid;
-    gap: 24px;
+    gap: 20px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     list-style: none;
     margin: 0;
@@ -143,48 +260,187 @@
   .step {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: 0 1px 2px rgba(11, 18, 32, 0.05);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     display: grid;
-    gap: 10px;
-    padding: 24px;
+    gap: 12px;
+    padding: 26px;
+    transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
   }
-  .step-label { color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .step strong { font-size: 1.05rem; }
-  .step p { color: var(--ink-soft); font-size: 0.94rem; margin: 0; }
+  .step:hover {
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .step-num {
+    align-items: center;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 50%;
+    color: var(--accent-strong);
+    display: inline-flex;
+    font-size: 0.78rem;
+    font-weight: 700;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+  }
+  .step h3 { font-size: 1.03rem; margin: 0; }
+  .step p { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
 
-  /* Quickstart */
-  .quickstart-grid { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-  .terminal {
+  /* ---------- Principles ---------- */
+  .principles-grid {
+    align-items: start;
+    display: grid;
+    gap: clamp(32px, 6vw, 80px);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .text-link {
+    color: var(--accent-strong);
+    display: inline-block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-top: 22px;
+  }
+  .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .principle-list { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+  .principle {
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .principle:first-child { border-top: 0; padding-top: 0; }
+  .principle:last-child { padding-bottom: 0; }
+  .principle-icon {
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--accent-strong);
+    display: inline-flex;
+    flex: none;
+    height: 40px;
+    justify-content: center;
+    width: 40px;
+  }
+  .principle strong { display: block; font-size: 0.98rem; margin-bottom: 3px; }
+  .principle p { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
+
+  /* ---------- Quickstart (dark) ---------- */
+  .quickstart {
     background: var(--ink);
-    border-radius: var(--radius);
-    box-shadow: 0 18px 48px rgba(11, 18, 32, 0.10);
+    border-top: 0;
+    color: #cbd5e1;
+    overflow: hidden;
+    position: relative;
+  }
+  .quickstart::before {
+    background:
+      radial-gradient(circle at 82% 12%, rgba(13, 148, 136, 0.22), transparent 40%),
+      radial-gradient(circle at 8% 88%, rgba(13, 148, 136, 0.12), transparent 42%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+  .quickstart .container { position: relative; z-index: 1; }
+  .quickstart .kicker { color: var(--accent-bright); }
+  .quickstart h2 { color: #fff; }
+  .quickstart .lead { color: #94a3b8; }
+  .quickstart-grid {
+    align-items: center;
+    display: grid;
+    gap: clamp(32px, 5vw, 64px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .btn-light { background: #fff; border: 1px solid #fff; color: var(--ink); }
+  .btn-light:hover { background: #e2e8f0; border-color: #e2e8f0; transform: translateY(-1px); }
+  .btn-outline-light { background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; }
+  .btn-outline-light:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.5); transform: translateY(-1px); }
+
+  .terminal {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
     color: #e2e8f0;
     font-size: 0.88rem;
-    overflow-x: auto;
-    padding: 22px 24px;
+    overflow: hidden;
   }
+  .terminal-head {
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    gap: 7px;
+    padding: 11px 16px;
+  }
+  .dot { border-radius: 50%; height: 10px; width: 10px; }
+  .dot-r { background: #f87171; }
+  .dot-y { background: #fbbf24; }
+  .dot-g { background: #34d399; }
+  .terminal-title {
+    color: #7d8ca3;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.75rem;
+    margin-left: 6px;
+  }
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    color: #e2e8f0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: auto;
+    padding: 5px 11px;
+    transition: background 150ms var(--ease-out);
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .terminal-body { overflow-x: auto; padding: 20px 22px; }
   .terminal .t-comment { color: #7d8ca3; }
-  .terminal .t-prompt { color: #5eead4; user-select: none; }
+  .terminal .t-prompt { color: var(--accent-bright); user-select: none; }
   .terminal pre { margin: 0; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
 
-  /* Footer */
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
-  .footer-inner { align-items: center; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
+  .footer-inner { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+  .footer-brand-block { display: grid; gap: 8px; }
   .footer-brand img { height: 24px; width: auto; opacity: 0.85; }
-  .footer-links { display: flex; gap: 24px; }
+  .footer-tag { color: var(--muted); font-size: 0.82rem; margin: 0; }
+  .footer-links { align-items: center; display: flex; gap: 24px; }
   .footer-links a { color: var(--ink-soft); font-size: 0.88rem; font-weight: 600; }
   .footer-links a:hover { color: var(--ink); }
-  .footer-note { color: var(--muted); flex-basis: 100%; font-size: 0.8rem; margin: 0; }
+  .footer-note {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    margin: 6px 0 0;
+    padding-top: 18px;
+  }
 
-  /* Responsive */
+  /* ---------- Reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(14px); }
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  /* ---------- Responsive ---------- */
   @media (max-width: 860px) {
-    .hero, .quickstart-grid { grid-template-columns: 1fr; }
+    .hero, .quickstart-grid, .principles-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
     .nav { flex-wrap: wrap; row-gap: 12px; }
     .nav-links { display: flex; order: 3; flex-basis: 100%; gap: 20px; padding-top: 6px; }
     .hero { gap: 36px; padding-block: 44px; }
     .hero-figure img { box-shadow: 0 10px 24px rgba(11, 18, 32, 0.08); }
+    .hero-chip { left: 10px; bottom: 54px; }
     .actions { gap: 10px; }
     .btn { width: auto; }
   }
@@ -193,114 +449,248 @@
     h1 { font-size: 2.1rem; }
     .actions .btn { width: 100%; }
     .actions { flex-direction: column; }
-    .terminal { padding: 18px 16px; font-size: 0.75rem; }
+    .terminal { font-size: 0.75rem; }
+    .terminal-body { padding: 18px 16px; }
     .step { padding: 20px; }
+    .hero-chip { display: none; }
     .footer-inner { justify-content: center; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; }
+    .js .reveal.in { transition: none; }
+    .btn, .step { transition: none; }
   }
 </style>
 </head>
 <body>
-  <div class="container">
-    <header class="nav">
+  <header class="site-nav">
+    <div class="container nav">
       <a class="nav-brand" href="./" aria-label="OpenDinq home">
         <img src="./opendinq-logo-web.png" alt="OpenDinq" />
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#how">How it works</a>
+        <a href="#principles">Principles</a>
         <a href="#quickstart">Quickstart</a>
         <a href="https://github.com/Breevio/OpenDinq" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <a class="btn btn-primary btn-sm" href="#quickstart">Get started</a>
-    </header>
-  </div>
+    </div>
+  </header>
 
   <main>
-    <div class="container">
-      <section class="hero" aria-labelledby="hero-title" style="border-top: 0; padding-left: 0; padding-right: 0;">
-        <div>
-          <p class="kicker">Evidence-backed people discovery</p>
-          <h1 id="hero-title">Know exactly who you&rsquo;re looking at.</h1>
-          <p class="lead">
-            OpenDinq turns public profile data into reviewable, evidence-backed
-            profiles &mdash; so every claim links back to its source. No scraping of
-            gated platforms, no black-box scoring.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/Breevio/OpenDinq" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-            <a class="btn btn-ghost" href="#quickstart">Run it locally</a>
+    <div class="hero-wrap">
+      <div class="container">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <p class="kicker-pill reveal">Evidence-backed people discovery</p>
+            <h1 id="hero-title" class="reveal" style="--i:1">Know exactly who you&rsquo;re looking at.</h1>
+            <p class="lead reveal" style="--i:2">
+              OpenDinq turns public profile data into reviewable, evidence-backed
+              profiles &mdash; so every claim links back to its source. No scraping of
+              gated platforms, no black-box scoring.
+            </p>
+            <div class="actions reveal" style="--i:3">
+              <a class="btn btn-primary" href="https://github.com/Breevio/OpenDinq" target="_blank" rel="noopener noreferrer">
+                View on GitHub
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#quickstart">Run it locally</a>
+            </div>
+            <div class="trust-row reveal" style="--i:4">
+              <span class="trust-label">Sources</span>
+              <span class="trust-pill">GitHub</span>
+              <span class="trust-pill">OpenAlex</span>
+              <span class="trust-pill">arXiv</span>
+              <span class="trust-pill">ORCID</span>
+            </div>
           </div>
-        </div>
-        <figure class="hero-figure">
-          <img src="./preview.jpg" alt="The OpenDinq Generate page, where describing a person produces an evidence-backed profile." width="1280" height="800" loading="eager" />
-          <figcaption>The real Generate page &mdash; describe a person or paste a public source, get a profile you can verify.</figcaption>
-        </figure>
-      </section>
+          <figure class="hero-figure reveal" style="--i:2">
+            <img src="./preview.jpg" alt="The OpenDinq Generate page, where describing a person produces an evidence-backed profile." width="1280" height="800" loading="eager" />
+            <span class="hero-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Every claim links to its source
+            </span>
+            <figcaption>The real Generate page &mdash; describe a person or paste a public source, get a profile you can verify.</figcaption>
+          </figure>
+        </section>
+      </div>
+    </div>
 
-      <section id="how" aria-labelledby="how-title" style="padding-left: 0; padding-right: 0;">
-        <div class="section-head">
+    <div class="container">
+      <section id="how" aria-labelledby="how-title">
+        <div class="section-head reveal">
           <p class="kicker">How it works</p>
           <h2 id="how-title">From a handle to a reviewed profile.</h2>
+          <p class="section-sub">Three steps, every one of them inspectable.</p>
         </div>
         <ol class="steps">
-          <li class="step">
-            <span class="step-label">Step 01</span>
-            <strong>Describe a person</strong>
+          <li class="step reveal" style="--i:0">
+            <span class="step-num">01</span>
+            <h3>Describe a person</h3>
             <p>Enter a name, username, or public link &mdash; GitHub and other open sources first.</p>
           </li>
-          <li class="step">
-            <span class="step-label">Step 02</span>
-            <strong>Get an evidence-backed profile</strong>
+          <li class="step reveal" style="--i:1">
+            <span class="step-num">02</span>
+            <h3>Get an evidence-backed profile</h3>
             <p>OpenDinq builds reviewable cards where every claim cites the public source behind it.</p>
           </li>
-          <li class="step">
-            <span class="step-label">Step 03</span>
-            <strong>Discover &amp; search</strong>
+          <li class="step reveal" style="--i:2">
+            <span class="step-num">03</span>
+            <h3>Discover &amp; search</h3>
             <p>Search existing profiles by skill, claim, or artifact &mdash; every result links to its evidence.</p>
           </li>
         </ol>
       </section>
 
-      <section id="quickstart" aria-labelledby="quickstart-title" style="padding-left: 0; padding-right: 0;">
+      <section id="principles" aria-labelledby="principles-title">
+        <div class="principles-grid">
+          <div class="reveal">
+            <p class="kicker">Principles</p>
+            <h2 id="principles-title">Built to be checked,<br />not trusted blindly.</h2>
+            <p class="section-sub">
+              Profiles are only as good as the evidence behind them. OpenDinq keeps
+              the chain from claim to source visible, and keeps everything on your machine.
+            </p>
+            <a class="text-link" href="https://github.com/Breevio/OpenDinq/blob/main/PROJECT_SPEC.md" target="_blank" rel="noopener noreferrer">Read the project spec &rarr;</a>
+          </div>
+          <ul class="principle-list">
+            <li class="principle reveal" style="--i:0">
+              <span class="principle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <div>
+                <strong>Public sources only</strong>
+                <p>GitHub, OpenAlex, arXiv, ORCID and public websites. No gated platforms, no private data, no scraping of closed networks.</p>
+              </div>
+            </li>
+            <li class="principle reveal" style="--i:1">
+              <span class="principle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <strong>Evidence on every claim</strong>
+                <p>Each card and profile claim keeps a pointer to the artifact it came from, so you can verify it yourself.</p>
+              </div>
+            </li>
+            <li class="principle reveal" style="--i:2">
+              <span class="principle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+              </span>
+              <div>
+                <strong>Local-first, no tracking</strong>
+                <p>Run the API and web app on your own machine. No account, no telemetry, no hidden scoring.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section id="quickstart" class="quickstart" aria-labelledby="quickstart-title">
+      <div class="container">
         <div class="quickstart-grid">
-          <div>
+          <div class="reveal">
             <p class="kicker">Quickstart</p>
             <h2 id="quickstart-title" style="margin-bottom: 16px;">Your entrance to OpenDinq runs locally.</h2>
-            <p class="lead" style="margin-bottom: 24px;">
+            <p class="lead" style="margin-bottom: 26px;">
               Clone the repo, seed demo data if you like, and open the workspace.
               Node&nbsp;22+ and pnpm are all you need &mdash; no account, no API keys for the core flows.
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://github.com/Breevio/OpenDinq#readme" target="_blank" rel="noopener noreferrer">Read the README</a>
-              <a class="btn btn-ghost" href="https://github.com/Breevio/OpenDinq" target="_blank" rel="noopener noreferrer">Browse the source</a>
+              <a class="btn btn-light" href="https://github.com/Breevio/OpenDinq#readme" target="_blank" rel="noopener noreferrer">Read the README</a>
+              <a class="btn btn-outline-light" href="https://github.com/Breevio/OpenDinq" target="_blank" rel="noopener noreferrer">Browse the source</a>
             </div>
           </div>
-          <div class="terminal" role="img" aria-label="Terminal commands to clone and run OpenDinq locally">
+          <div class="terminal reveal" style="--i:1">
+            <div class="terminal-head">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+              <span class="terminal-title">open-dinq &mdash; quickstart</span>
+              <button class="copy-btn" type="button" data-copy="git clone https://github.com/Breevio/OpenDinq.git
+cd OpenDinq && pnpm install
+pnpm dev
+open http://localhost:3012">Copy</button>
+            </div>
+            <div class="terminal-body">
 <pre><span class="t-comment"># clone and install</span>
 <span class="t-prompt">$</span> git clone \
     https://github.com/Breevio/OpenDinq.git
-<span class="t-prompt">$</span> cd OpenDinq && pnpm install
+<span class="t-prompt">$</span> cd OpenDinq &amp;&amp; pnpm install
 
 <span class="t-comment"># run api + web locally</span>
 <span class="t-prompt">$</span> pnpm dev
 
 <span class="t-comment"># open the workspace</span>
 <span class="t-prompt">$</span> open http://localhost:3012</pre>
+            </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <span class="footer-brand"><img src="./opendinq-logo-web.png" alt="OpenDinq" /></span>
+      <div class="footer-brand-block">
+        <span class="footer-brand"><img src="./opendinq-logo-web.png" alt="OpenDinq" /></span>
+        <p class="footer-tag">Evidence-backed people discovery.</p>
+      </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="https://github.com/Breevio/OpenDinq" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/Breevio/OpenDinq/blob/main/PROJECT_SPEC.md" target="_blank" rel="noopener noreferrer">Project spec</a>
         <a href="https://github.com/Breevio/OpenDinq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </nav>
-      <small class="footer-note">Local-first and unauthenticated &mdash; public sources only, every claim keeps its evidence.</small>
+      <small class="footer-note">&copy; 2026 OpenDinq &middot; MIT License &middot; Local-first and unauthenticated &mdash; public sources only, every claim keeps its evidence.</small>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var targets = document.querySelectorAll(".reveal");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        targets.forEach(function (el) { el.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+        targets.forEach(function (el) { io.observe(el); });
+      }
+
+      var copyBtn = document.querySelector(".copy-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var text = copyBtn.getAttribute("data-copy") || "";
+          var done = function () {
+            copyBtn.textContent = "Copied!";
+            setTimeout(function () { copyBtn.textContent = "Copy"; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {});
+          } else {
+            var area = document.createElement("textarea");
+            area.value = text;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(area);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
