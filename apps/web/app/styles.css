@@ -96,6 +96,11 @@
   --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.05);
   --shadow-md: 0 6px 20px rgba(11, 18, 32, 0.07);
   --shadow-lg: 0 18px 48px rgba(11, 18, 32, 0.10);
+  --shadow-card: 0 1px 0 rgba(11, 18, 32, 0.03), 0 10px 30px rgba(11, 18, 32, 0.06);
+  --shadow-card-hover: 0 2px 0 rgba(11, 18, 32, 0.05), 0 18px 40px rgba(11, 18, 32, 0.10);
+
+  /* Structural border — crisp ink outline for surfaces */
+  --ink-border: #0b1220;
 
   /* Motion — transform/opacity only, ease-out */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -120,7 +125,13 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(180deg, rgba(13, 148, 136, 0.05), rgba(13, 148, 136, 0) 260px),
+    linear-gradient(rgba(11, 18, 32, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 18, 32, 0.03) 1px, transparent 1px);
+  background-repeat: no-repeat, repeat, repeat;
+  background-size: 100% 260px, 32px 32px, 32px 32px;
 }
 
 a {
@@ -133,6 +144,7 @@ a {
   margin: 0 auto;
   max-width: 1200px;
   padding: 28px clamp(18px, 4vw, 48px) 96px;
+  position: relative;
 }
 
 .page-shell:not(.home-shell) {
@@ -153,7 +165,7 @@ a {
 .app-nav-links {
   align-items: center;
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-pill);
   box-shadow: var(--shadow-sm);
   display: inline-flex;
@@ -216,13 +228,10 @@ a {
 }
 
 .home-shell::after {
-  background-image:
-    linear-gradient(rgba(11, 18, 32, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 18, 32, 0.028) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background: radial-gradient(circle at 50% 12%, rgba(13, 148, 136, 0.06), transparent 55%);
   content: "";
   inset: 0;
-  mask-image: radial-gradient(circle at 50% 45%, black 0%, transparent 65%);
+  pointer-events: none;
   position: absolute;
   z-index: -1;
 }
@@ -522,21 +531,29 @@ a {
   max-width: 820px;
 }
 
+/* Micro-label as an outlined sticker */
 .eyebrow {
-  color: var(--accent-strong);
-  font-size: 0.75rem;
+  align-self: start;
+  background: var(--panel);
+  border: 1px solid var(--ink-border);
+  border-radius: 6px;
+  color: var(--ink);
+  display: inline-block;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   margin: 0;
+  padding: 3px 7px;
   text-transform: uppercase;
+  width: fit-content;
 }
 
 h1 {
   color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 4.2vw, 3.6rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.04;
   margin: 0;
   max-width: 900px;
@@ -576,7 +593,7 @@ p {
 .actions a {
   align-items: center;
   background: var(--panel);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-md);
   color: var(--ink);
   display: inline-flex;
@@ -600,7 +617,7 @@ input,
 textarea,
 select {
   background: var(--panel);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-md);
   color: var(--ink);
   font-family: inherit;
@@ -653,14 +670,14 @@ button:disabled {
 
 .secondary-button {
   background: var(--panel);
-  border-color: var(--line-strong);
+  border-color: var(--ink-border);
   color: var(--ink);
 }
 
 .secondary-button:not(:disabled):hover {
-  background: var(--paper);
-  border-color: var(--line);
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--panel);
 }
 
 /* Quiet actions: secondary operations read as text, not buttons. */
@@ -698,7 +715,7 @@ button:disabled {
 
 .icon-action {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-sm);
   color: var(--ink-soft);
   height: 32px;
@@ -763,9 +780,9 @@ button:disabled {
 .artifact-table,
 .result-card {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 
 .tool-panel {
@@ -853,9 +870,9 @@ button:disabled {
 .ai-prompt-shell {
   align-items: center;
   background: var(--panel);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-pill);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-card);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   min-height: 68px;
@@ -977,9 +994,9 @@ button:disabled {
 
 .candidate-card {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   display: grid;
   gap: 14px;
   min-width: 0;
@@ -1062,12 +1079,13 @@ button:disabled {
 
 .candidate-review .candidate-ribbon {
   background: var(--accent-soft);
+  border: 1px solid var(--ink-border);
   color: var(--accent-strong);
 }
 
 .candidate-weak .candidate-ribbon {
   background: var(--panel);
-  border: 1px dashed var(--line-strong);
+  border: 1px dashed var(--ink-border);
   color: var(--muted);
 }
 
@@ -1309,7 +1327,7 @@ button:disabled {
 .score {
   align-items: center;
   background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
+  border: 1px solid var(--ink-border);
   border-radius: var(--r-pill);
   color: var(--accent-strong);
   display: inline-flex;
@@ -1472,7 +1490,7 @@ button:disabled {
 .filter-chip {
   align-items: center;
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-border);
   border-radius: var(--r-pill);
   color: var(--ink);
   cursor: pointer;
@@ -1517,12 +1535,12 @@ button:disabled {
 }
 
 .skill-strip span {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--panel);
+  border: 1px solid var(--ink-border);
   border-radius: var(--r-pill);
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 5px 11px;
 }
 
@@ -1685,8 +1703,8 @@ button:disabled {
 }
 
 .profile-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .profile-card::before {
@@ -1711,10 +1729,11 @@ button:disabled {
 }
 
 .profile-card .eyebrow {
-  color: var(--accent-strong);
-  font-size: 0.72rem;
+  border-color: var(--card-color, var(--accent));
+  color: var(--ink);
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   margin: 0;
   text-transform: uppercase;
 }
@@ -1792,9 +1811,9 @@ pre {
 .claim-panel,
 .source-panel {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   display: grid;
   overflow: hidden;
 }
@@ -1834,8 +1853,8 @@ pre {
 }
 
 .check-list span {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--panel);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-sm);
   color: var(--muted);
   font-size: 0.88rem;
@@ -1867,7 +1886,7 @@ pre {
 
 .section-title {
   background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--ink-border);
   color: var(--ink);
   font-size: 0.86rem;
   font-weight: 700;
@@ -1908,9 +1927,9 @@ pre {
 /* === Profile workspace header === */
 .profile-header {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   display: grid;
   gap: 14px;
   padding: 24px;
@@ -2432,7 +2451,7 @@ button:focus-visible {
 
 .btn-ghost {
   background: var(--panel);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-border);
   color: var(--ink);
 }
 
@@ -2504,9 +2523,9 @@ button:focus-visible {
 
 .landing-demo-card {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-card);
   display: grid;
   gap: 18px;
   max-width: 520px;
@@ -2522,7 +2541,7 @@ button:focus-visible {
 .landing-demo-avatar {
   align-items: center;
   background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
+  border: 1.5px solid var(--ink-border);
   border-radius: var(--r-pill);
   color: var(--accent-strong);
   display: inline-flex;
@@ -2596,8 +2615,8 @@ button:focus-visible {
 
 .landing-demo-source {
   align-items: center;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  background: var(--panel);
+  border: 1px solid var(--ink-border);
   border-radius: var(--r-pill);
   color: var(--muted);
   display: inline-flex;
@@ -2869,8 +2888,8 @@ button:not(:disabled):active {
 
 .candidate-card:hover,
 .result-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
+  border-color: var(--ink-border);
+  box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
 
@@ -2905,11 +2924,6 @@ button:not(:disabled):active {
   outline-offset: 2px;
 }
 
-/* Quiet top glow on app pages */
-.page-shell:not(.home-shell) {
-  background-image: radial-gradient(60% 42% at 50% 0%, rgba(13, 148, 136, 0.05), transparent 62%);
-  background-repeat: no-repeat;
-}
 
 /* Global motion safety — disable non-essential animation */
 @media (prefers-reduced-motion: reduce) {
