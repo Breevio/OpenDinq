@@ -190,6 +190,11 @@ a {
   color: var(--panel);
 }
 
+.app-nav-links a.active {
+  background: var(--ink);
+  color: var(--panel);
+}
+
 /* === Home page === */
 .home-shell {
   isolation: isolate;
@@ -580,12 +585,14 @@ p {
   gap: 8px;
   justify-content: center;
   padding: 10px 16px;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .actions a:hover {
   background: var(--surface-2);
   border-color: var(--ink);
+  transform: translateY(-1px);
 }
 
 /* === Forms === */
@@ -654,6 +661,100 @@ button:disabled {
   background: var(--paper);
   border-color: var(--line);
   color: var(--ink);
+}
+
+/* Quiet actions: secondary operations read as text, not buttons. */
+.text-action {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 4px 2px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.text-action:not(:disabled):hover {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.text-action:disabled {
+  color: var(--muted-light);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.icon-actions {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.icon-action {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--ink-soft);
+  height: 32px;
+  padding: 0;
+  width: 32px;
+}
+
+.icon-action:not(:disabled):hover {
+  background: var(--paper);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.icon-action .ui-icon {
+  height: 15px;
+  width: 15px;
+}
+
+.claim-status-select {
+  font-size: 0.82rem;
+  justify-self: start;
+  padding: 6px 30px 6px 10px;
+  width: auto;
+}
+
+/* Inline suggestion links: lighter than a row of buttons. */
+.suggestion-row {
+  align-items: baseline;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  gap: 4px 10px;
+}
+
+.generate-shell .suggestion-row {
+  justify-content: center;
+}
+
+.suggestion-row button {
+  background: transparent;
+  border: 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 2px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.suggestion-row button:not(:disabled):hover {
+  background: transparent;
+  border: 0;
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
 }
 
 /* === Cards & panels === */
@@ -1118,66 +1219,6 @@ button:disabled {
   grid-column: 1 / -1;
 }
 
-.generate-form-footer .secondary-action {
-  background: var(--panel);
-  border-color: var(--line-strong);
-  border-radius: var(--r-pill);
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-height: 40px;
-  padding: 8px 16px;
-}
-
-.generate-form-footer .secondary-action:not(:disabled):hover {
-  background: var(--paper);
-  border-color: var(--accent-line);
-  color: var(--ink);
-}
-
-.generate-form-footer .secondary-action:disabled {
-  cursor: not-allowed;
-  color: var(--muted-light);
-  opacity: 1;
-}
-
-.prompt-examples {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-
-.prompt-examples-label {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.prompt-example-chip {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  color: var(--ink-soft);
-  font-size: 0.84rem;
-  font-weight: 600;
-  min-height: 34px;
-  padding: 6px 14px;
-}
-
-.prompt-example-chip:not(:disabled):hover {
-  background: var(--paper);
-  border-color: var(--accent-line);
-  color: var(--ink);
-}
-
-.prompt-example-chip:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
 .source-hint {
   color: var(--muted);
   font-size: 0.82rem;
@@ -1362,25 +1403,6 @@ button:disabled {
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
-}
-
-.suggestion-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.suggestion-list button {
-  background: transparent;
-  border-color: var(--line);
-  color: var(--ink);
-  padding: 7px 11px;
-}
-
-.suggestion-list button:not(:disabled):hover {
-  background: var(--paper);
-  border-color: var(--accent-line);
-  color: var(--ink);
 }
 
 /* === Discover filters === */
@@ -2803,6 +2825,92 @@ button:focus-visible {
     width: 100%;
   }
 }
+/* ============================================================
+   Motion layer — entrance, stagger, hover, press, focus
+   ============================================================ */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Route transition (app/template.tsx remounts per navigation) */
+.page-transition {
+  animation: page-in 320ms var(--ease-out) both;
+}
+
+/* Staggered entrance for lists of cards/results */
+.stagger-list > * {
+  animation: fade-up 420ms var(--ease-out) both;
+}
+.stagger-list > *:nth-child(1) { animation-delay: 30ms; }
+.stagger-list > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-list > *:nth-child(3) { animation-delay: 130ms; }
+.stagger-list > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-list > *:nth-child(5) { animation-delay: 230ms; }
+.stagger-list > *:nth-child(6) { animation-delay: 280ms; }
+.stagger-list > *:nth-child(n + 7) { animation-delay: 320ms; }
+
+/* Press feedback */
+button:not(:disabled):active {
+  transform: translateY(1px) scale(0.995);
+}
+
+/* Card hover lift */
+.candidate-card,
+.result-card {
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.candidate-card:hover,
+.result-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.candidate-card.candidate-strong:hover {
+  border-color: var(--accent-line);
+}
+
+/* Blocks that appear after an action */
+.plan-preview,
+.completion-panel,
+.agent-steps-panel,
+.filter-panel,
+.agent-step {
+  animation: fade-up 300ms var(--ease-out) both;
+}
+
+.advanced-sources[open] .generator-form {
+  animation: fade-up 260ms var(--ease-out) both;
+}
+
+.advanced-sources summary {
+  transition: color var(--transition-fast);
+}
+
+.advanced-sources summary:hover {
+  color: var(--accent-strong);
+}
+
+/* Keyboard focus */
+:where(a, button, summary, select, input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Quiet top glow on app pages */
+.page-shell:not(.home-shell) {
+  background-image: radial-gradient(60% 42% at 50% 0%, rgba(13, 148, 136, 0.05), transparent 62%);
+  background-repeat: no-repeat;
+}
+
 /* Global motion safety — disable non-essential animation */
 @media (prefers-reduced-motion: reduce) {
   *,

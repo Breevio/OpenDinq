@@ -88,7 +88,7 @@ export function ProfileView({ handle }: { handle: string }) {
         </div>
       </section>
 
-      <section className="cards-grid">
+      <section className="cards-grid stagger-list">
         {publicProfileCards(profile).map((card) => (
           <article className={`profile-card ${cardTypeClass(card.type)}`} key={card.id ?? `${card.type}-${card.title}`}>
             <p className="eyebrow">{readableCardType(card.type)}</p>
