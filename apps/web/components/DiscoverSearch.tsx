@@ -179,7 +179,8 @@ export function DiscoverSearch() {
         </div>
       ) : null}
       {!isLoading && results.length === 0 && !activeFilterCount ? (
-        <div className="suggestion-list">
+        <div className="suggestion-row" aria-label="Example searches">
+          <span>Try</span>
           {[
             "open-source infrastructure",
             "language model research",
@@ -197,7 +198,7 @@ export function DiscoverSearch() {
         <p className="status">No results match these filters. Try clearing some filters.</p>
       ) : null}
 
-      <div className="result-list">
+      <div className="result-list stagger-list">
         {results.map((result) => {
           const claimSnippets = discoverClaimSnippets(result);
 

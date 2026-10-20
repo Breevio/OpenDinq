@@ -256,16 +256,14 @@ export function ProfileGenerateForm({ initialQuery = "" }: { initialQuery?: stri
             </button>
           </div>
           <div className="generate-form-footer">
-            <button className="secondary-button secondary-action" type="button" disabled={isLoading || !input.trim()} onClick={previewCandidates}>
-              <Icon name="users" />
-              {isLoading && mode === "resolve" ? "Reviewing" : "Review matches"}
+            <button className="text-action" type="button" disabled={isLoading || !input.trim()} onClick={previewCandidates}>
+              {isLoading && mode === "resolve" ? "Reviewing matches…" : "Review matches instead"}
             </button>
           </div>
-          <div className="prompt-examples" aria-label="Example prompts">
-            <span className="prompt-examples-label">Try</span>
+          <div className="suggestion-row" aria-label="Example prompts">
+            <span>Try</span>
             {examplePrompts.map((example) => (
               <button
-                className="prompt-example-chip"
                 key={example.prompt}
                 type="button"
                 disabled={isLoading}
@@ -288,7 +286,7 @@ export function ProfileGenerateForm({ initialQuery = "" }: { initialQuery?: stri
             <Icon name="loader" />
             <span>Agent is researching…</span>
           </div>
-          <div className="agent-steps-list">
+          <div className="agent-steps-list stagger-list">
             {agentSteps.map((step, index) => (
               <article
                 className={step.status === "warning" ? "agent-step warning-step" : "agent-step"}
@@ -445,7 +443,7 @@ function CandidateResolution({ response, onGenerate, disabled, generatingId }: {
       </div>
       {visibleWarnings.map((warning) => <p className="status warning" key={warning}>{warning}</p>)}
       {response.candidates.length ? (
-        <div className="candidate-grid">
+        <div className="candidate-grid stagger-list">
           {visibleCandidates(response.candidates).map((candidate) => (
             <article className={`candidate-card ${candidateTrustLevel(candidate)}`} key={candidate.id}>
               <div className="candidate-meta-row">

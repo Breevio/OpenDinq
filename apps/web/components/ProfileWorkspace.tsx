@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Inbox } from "lucide-react";
+import { ArrowDown, ArrowUp, Loader2, Inbox, RefreshCw } from "lucide-react";
 import { apiRequest, type PersonProfile, type ProfileCard, type ProfileWorkspace as WorkspaceData } from "../lib/api";
 import { EvidenceDrawer } from "./EvidenceList";
 
@@ -150,7 +150,7 @@ export function ProfileWorkspace({ handle }: { handle: string }) {
         <p className="status">Publishing updates the public profile view for this local workspace.</p>
         <div className="actions">
           <button type="button" onClick={() => publish("published")}>Publish profile</button>
-          <button type="button" onClick={() => publish("draft")}>Keep as draft</button>
+          <button className="text-action" type="button" onClick={() => publish("draft")}>Keep as draft</button>
           <a href={`/u/${profile.person.handle}`}>Preview public profile</a>
         </div>
       </section>
@@ -176,11 +176,16 @@ function ClaimsPanel({ title, claims, onPatch }: { title: string; claims: NonNul
               <small>{claim.evidence.length} evidence item{claim.evidence.length === 1 ? "" : "s"} · {readableClaimStatus(claim.status ?? "approved")}</small>
               <EvidenceDrawer evidence={claim.evidence} />
               {claim.id ? (
-                <div className="actions">
-                  <button type="button" onClick={() => onPatch(claim.id!, { status: "approved" })}>Mark verified</button>
-                  <button type="button" onClick={() => onPatch(claim.id!, { status: "rejected" })}>Remove from profile</button>
-                  <button type="button" onClick={() => onPatch(claim.id!, { status: "pending" })}>Keep for review</button>
-                </div>
+                <select
+                  aria-label={`Status for claim: ${claim.text}`}
+                  className="claim-status-select"
+                  value={claim.status ?? "approved"}
+                  onChange={(event) => void onPatch(claim.id!, { status: event.target.value })}
+                >
+                  <option value="approved">Verified</option>
+                  <option value="pending">In review</option>
+                  <option value="rejected">Removed from profile</option>
+                </select>
               ) : null}
             </div>
           ))}
@@ -207,7 +212,7 @@ function CardsPanel({
         <h2>Cards</h2>
         <span>{profile.cards.length}</span>
       </div>
-      <div className="workspace-cards">
+      <div className="workspace-cards stagger-list">
         {profile.cards.map((card, index) => (
           <CardEditor
             card={card}
@@ -283,11 +288,21 @@ function CardEditor({
         <option value="hidden">Hidden</option>
       </select>
       <EvidenceDrawer evidence={card.evidence} />
-      <div className="actions">
+      <div className="actions card-actions">
         <button type="button" onClick={save}>Save changes</button>
-        <button type="button" disabled={!canMoveUp} onClick={() => move(-15)}>Move earlier</button>
-        <button type="button" disabled={!canMoveDown} onClick={() => move(15)}>Move later</button>
-        {cardId ? <button type="button" onClick={() => onRegenerate(cardId)}>Refresh from sources</button> : null}
+        <span className="icon-actions">
+          <button className="icon-action" type="button" aria-label="Move earlier" title="Move earlier" disabled={!canMoveUp} onClick={() => move(-15)}>
+            <ArrowUp className="ui-icon" aria-hidden="true" />
+          </button>
+          <button className="icon-action" type="button" aria-label="Move later" title="Move later" disabled={!canMoveDown} onClick={() => move(15)}>
+            <ArrowDown className="ui-icon" aria-hidden="true" />
+          </button>
+          {cardId ? (
+            <button className="icon-action" type="button" aria-label="Refresh from sources" title="Refresh from sources" onClick={() => onRegenerate(cardId)}>
+              <RefreshCw className="ui-icon" aria-hidden="true" />
+            </button>
+          ) : null}
+        </span>
       </div>
     </article>
   );
